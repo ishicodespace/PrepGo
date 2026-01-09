@@ -12,11 +12,17 @@ const RoleInfoHeader = ({
     <div className="w-full mb-10">
       {/* Top header section */}
       <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 shadow-sm">
-        <div className="">
-          <div className="">
-            <div className="">
-              <div className="">
-                <div className=""></div>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-start gap-4">
+            <div className="flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#ECFEFF] flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full bg-[#0EA5A4] opacity-80"></div>
+              </div>
+            </div>
+
+            <div className="flex flex-col">
+              <div className="flex flex-col">
+                <div className="h-1 w-12 bg-[#0EA5A4] rounded-full mb-2"></div>
 
                 <h2 className="text-2xl font-semibold text-[#18181B]">
                   {role}
@@ -49,11 +55,12 @@ const RoleInfoHeader = ({
 
       {/* Decorative / spacing block */}
       <div className="mt-6">
-        <div className="">
-          <div className="">
-            <div className="">
-              <div className=""></div>
-            </div>
+        <div className="flex justify-between items-center">
+          <div className="flex gap-2">
+            <div className="w-2 h-2 rounded-full bg-[#0EA5A4]" />
+            <div className="w-2 h-2 rounded-full bg-[#0EA5A4]/60" />
+            <div className="w-2 h-2 rounded-full bg-[#0EA5A4]/40" />
+            <div className="w-2 h-2 rounded-full bg-[#0EA5A4]/20" />
           </div>
         </div>
       </div>

@@ -110,13 +110,19 @@ const CreateSessionForm = () => {
 
         <button
           type="submit"
-          className="w-full mt-2 px-4 py-3 rounded-xl 
-                     bg-[#0EA5A4] text-white font-semibold
-                     hover:bg-[#0D9488] transition 
-                     disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={isLoading}
+          className="
+    w-full mt-4 px-4 py-2.5
+    rounded-lg
+    bg-[#0EA5A4] text-white text-sm font-medium
+    hover:bg-[#0D9488]
+    transition
+    disabled:opacity-50 disabled:cursor-not-allowed
+    flex items-center justify-center gap-2
+  "
         >
-          {isLoading && <SpinnerLoader />} Create Session
+          {isLoading && <SpinnerLoader size={16} />}
+          <span>Create Session</span>
         </button>
       </form>
     </div>

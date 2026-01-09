@@ -150,9 +150,12 @@ const InterviewPrep = () => {
             : ""
         }
       />
-      <div className="">
-        <h2 className="">Interview Q &amp; A</h2>
-        <div className="">
+      <div className="mt-8">
+        <h2 className="text-2xl font-semibold text-[#18181B] mb-6">
+          Interview Q &amp; A
+        </h2>
+
+        <div className="grid grid-cols-12 gap-6">
           <div
             className={`col-span-12 ${
               openLearnMoreDrawer ? "md:col-span-7" : "md:col-span-8"
@@ -175,6 +178,7 @@ const InterviewPrep = () => {
                     }}
                     layout
                     layoutId={`question-${data._id || index}`}
+                    className="mb-4"
                   >
                     <>
                       <QuestionCard
@@ -186,20 +190,24 @@ const InterviewPrep = () => {
                         isPinned={data?.isPinned}
                         onTogglePin={() => toggleQuestionPinStatus(data._id)}
                       />
+
                       {!isLoading &&
                         sessionData?.questions?.length === index + 1 && (
-                          <div className="">
+                          <div className="flex justify-center mt-6">
                             <button
-                              className=""
+                              className="flex items-center gap-2 px-5 py-2.5
+                                         rounded-xl border border-[#E4E4E7]
+                                         text-sm font-medium text-[#18181B]
+                                         bg-white hover:bg-[#F4F4F5]
+                                         transition disabled:opacity-50"
                               disabled={isLoading || isUpdateLoader}
                               onClick={uploadMoreQuestions}
                             >
                               {isUpdateLoader ? (
                                 <SpinnerLoader />
                               ) : (
-                                <LuListCollapse className="" />
+                                <LuListCollapse className="text-lg" />
                               )}
-                              {""}
                               Load More
                             </button>
                           </div>
@@ -210,19 +218,22 @@ const InterviewPrep = () => {
               })}
             </AnimatePresence>
           </div>
-          <div>
+
+          <div className="col-span-12 md:col-span-5">
             <Drawer
               isOpen={openLearnMoreDrawer}
               onClose={() => setOpenLearnMoreDrawer(false)}
               title={!isLoading && explanation?.title}
             >
               {errorMsg && (
-                <p className="">
+                <p className="mb-4 text-sm text-red-600 flex items-center">
                   <LuCircleAlert className="inline mr-2" />
                   {errorMsg}
                 </p>
               )}
+
               {isLoading && <SkeletonLoader />}
+
               {!isLoading && explanation && (
                 <AIResponsePreview content={explanation?.explanation} />
               )}
