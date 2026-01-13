@@ -12,7 +12,7 @@ PrepGo is a web-based interview preparation platform that helps users create rol
 - Frontend: React, Tailwind CSS
 - Backend: Node.js, Express
 - Database: MongoDB
-- AI Integration: Questions and explanations generation
+- AI Integration: Google Gemini API 
 
 ## Setup
 
